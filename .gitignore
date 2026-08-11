@@ -1,0 +1,21 @@
+.venv/
+.DS_Store
+__pycache__/
+*.pyc
+
+# Raw downloaded data should remain local unless its
+# redistribution/licensing position has been checked.
+data/raw/
+
+# Exploratory archive is retained locally but not
+# automatically published.
+archive/
+
+# Generated outputs
+outputs/
+
+# Root-level feasibility/exploratory artefacts.
+# Canonical snapshots are retained under archive/feasibility
+# and data/raw, both of which remain local.
+/*.csv
+/*.json
