@@ -518,7 +518,11 @@ def main() -> int:
         index=False,
     )
 
-    different_atco_queue.drop(
+    pending_different_atco = different_atco_queue[
+        ~different_atco_queue["ATCOCode"].isin(validated_codes)
+    ].copy()
+
+    pending_different_atco.drop(
         columns=["_ambiguity_order"],
         errors="ignore",
     ).to_csv(
