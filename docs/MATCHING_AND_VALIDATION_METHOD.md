@@ -83,17 +83,28 @@ The New Inn Forge case demonstrated why this separation is necessary:
 the nearest OSM object already carried the ATCO identifier for the
 opposite/different NaPTAN boarding point.
 
-## Pending review queue
+## Completed manual validation universe
 
-The missing-ATCO queue excludes any NaPTAN record already present in the
-manual validation register.
+The final Stage-03b relationship universe contains 155 unique NaPTAN
+ATCO records. All 155 have now been manually/evidentially reviewed and
+are represented in the validation register.
 
-At the current checkpoint:
+The current relationship-validation state is therefore:
 
-- 59 best-candidate `osm_no_atco` records exist;
-- 8 records have been manually classified;
-- 52 records remain in the pending missing-ATCO review queue;
-- there is zero overlap between the pending queue and validation register.
+- 155 candidate-universe ATCO records;
+- 155 of 155 manually/evidentially validated;
+- zero candidate-universe ATCO records remain pending validation.
+
+The full validation register contains 316 unique ATCO records because it
+also preserves 161 earlier manual investigations that fall outside the
+final 155-record Stage-03b relationship universe. These records are
+retained as audit history and are not treated as part of the final
+Stage-03b candidate universe.
+
+The 394 Stage-02b records with no OSM candidate within 250 m remain
+classified separately as `no_osm_within_250m`. They are not counted as
+manually validated OSM relationships and are not treated as confirmed
+missing OSM stops.
 
 ## Manual validation classifications observed so far
 
