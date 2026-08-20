@@ -85,28 +85,41 @@ opposite/different NaPTAN boarding point.
 
 ## Completed manual validation universe
 
-The final Stage-03b relationship universe contains 155 unique NaPTAN
-ATCO records. All 155 have now been manually/evidentially reviewed and
-are represented in the validation register.
+The active comparison universe contains 809 unique NaPTAN bus records.
+Deterministic Stage-01 linkage identified 260 records with an exact OSM
+`naptan:AtcoCode` match and 549 records without an exact ATCO match.
 
-The current relationship-validation state is therefore:
+The 260 exact-match records form the deterministic exact-linkage branch
+and were not added to the manual validation register.
 
-- 155 candidate-universe ATCO records;
-- 155 of 155 manually/evidentially validated;
-- zero candidate-universe ATCO records remain pending validation.
+All 549 non-exact records have now been manually/evidentially reviewed
+and are represented exactly once in the validation register. The final
+validation state is therefore:
 
-The full validation register contains 316 unique ATCO records because it
-also preserves 161 earlier manual investigations that fall outside the
-final 155-record Stage-03b relationship universe. These records are
-retained as audit history and are not treated as part of the final
-Stage-03b candidate universe.
+- 809 active NaPTAN bus records;
+- 260 exact OSM ATCO matches;
+- 549 non-exact records;
+- 549 of 549 non-exact records manually/evidentially validated;
+- zero non-exact records remain pending validation;
+- zero exact-match records are present in the manual validation register.
 
-The 394 Stage-02b records with no OSM candidate within 250 m remain
-classified separately as `no_osm_within_250m`. They are not counted as
-manually validated OSM relationships and are not treated as confirmed
-missing OSM stops.
+Within the 549-record non-exact universe, Stage 02b identified:
 
-## Manual validation classifications observed so far
+- 155 records with at least one relevant OSM candidate within 250 m;
+- 394 records with no Stage-02b OSM candidate within 250 m.
+
+All 155 candidate-bearing records were reviewed through the
+relationship-validation workflow. The 394 no-candidate records were
+subsequently investigated separately and are also represented in the
+completed validation register.
+
+A no-candidate result is not evidence by itself that a physical bus stop
+is missing from OSM. The validation classifications record the bounded
+evidential outcome of each investigation and must not be interpreted as
+a count of confirmed missing physical stops or as an automated editing
+instruction.
+
+## Manual validation classifications
 
 ### verified_same_stop_missing_atco
 
