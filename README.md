@@ -118,3 +118,27 @@ validation/manual_validation.csv
 
 See `docs/MATCHING_AND_VALIDATION_METHOD.md` for the interpretation and
 limitations of the matching and validation stages.
+
+## Licensing, attribution and citation
+
+Original software code in this repository is released under the MIT License.
+This software licence does not apply to third-party source data or override
+database rights associated with derived material.
+
+The analysis uses NaPTAN public-transport information and OpenStreetMap data.
+
+OpenStreetMap data is © OpenStreetMap contributors and is available under
+the Open Database License (ODbL).
+
+Raw source snapshots are not distributed through this repository. The exact
+snapshots used for the completed audit are identified by hashes and
+timestamps in [`DATA_LICENSE.md`](DATA_LICENSE.md), which also documents the
+project's data-licensing and attribution boundaries.
+
+The repository does not currently provide a complete automated acquisition
+procedure capable of independently recreating the exact historical raw
+snapshots from a fresh clone. Reproducibility therefore refers to the
+documented computational analysis given equivalent source snapshots, rather
+than guaranteed byte-for-byte reacquisition of the historical inputs.
+
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff).

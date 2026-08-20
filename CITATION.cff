@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it using the metadata below."
+title: "Ceredigion NaPTAN–OpenStreetMap Audit"
+type: software
+authors:
+  - family-names: "Reading"
+    given-names: "Kenzie"
+date-released: 2026-08-20
+abstract: >-
+  A reproducible, evidence-bounded audit comparing active NaPTAN
+  public-transport records for ATCO area 523 with relevant OpenStreetMap
+  public-transport objects in Ceredigion, including deterministic linkage,
+  spatial candidate generation and record-level manual validation.
+license: MIT
