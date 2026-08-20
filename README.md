@@ -51,7 +51,70 @@ See `docs/FEASIBILITY_FINDINGS.md` for the detailed evidence.
 
 ## Current workflow
 
-The first reproducible stage performs deterministic exact ATCO linkage between
-active NaPTAN bus records and the saved OSM extraction.
+The reproducible analysis pipeline consists of five executable stages:
+
+1. `src/01_exact_linkage.py` — deterministic exact ATCO-code linkage;
+2. `src/02_spatial_candidates.py` — nearest-candidate spatial diagnostic;
+3. `src/02b_all_spatial_candidates.py` — many-to-many candidate generation
+   within 250 m;
+4. `src/03_review_priority.py` — exploratory nearest-candidate review
+   prioritisation;
+5. `src/03b_candidate_relationship_priority.py` — many-to-many relationship
+   prioritisation used for final candidate review.
+
+Stages 02b and 03b supersede the nearest-only Stage 02/03 approach for final
+relationship review, but the earlier stages are retained as part of the
+methodological audit trail.
+
+Manual/evidential validation is recorded in
+`validation/manual_validation.csv`.
 
 No automated OSM editing is part of this repository.
+
+## Reproducing the computational pipeline
+
+The Python environment used for the audit is recorded in
+`requirements-lock.txt`.
+
+From the repository root, an equivalent environment can be created with:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+```
+
+The core pipeline expects these local source snapshots:
+
+```text
+data/raw/naptan_523_raw.csv
+data/raw/osm_ceredigion_public_transport_raw.json
+```
+
+Raw source snapshots are intentionally excluded from Git because their
+redistribution and licensing position must be checked before publication.
+Consequently, the repository currently supports computational reproduction
+given equivalent source snapshots; a fresh clone does not yet contain
+everything required to reacquire and reconstruct those snapshots independently.
+
+With the required snapshots present, run from the repository root:
+
+```bash
+python src/01_exact_linkage.py
+python src/02_spatial_candidates.py
+python src/02b_all_spatial_candidates.py
+python src/03_review_priority.py
+python src/03b_candidate_relationship_priority.py
+```
+
+Generated analytical tables and QA summaries are written beneath `outputs/`
+and are intentionally excluded from Git.
+
+The completed manual validation register is tracked at:
+
+```text
+validation/manual_validation.csv
+```
+
+See `docs/MATCHING_AND_VALIDATION_METHOD.md` for the interpretation and
+limitations of the matching and validation stages.
