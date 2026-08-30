@@ -19,3 +19,4 @@ outputs/
 # and data/raw, both of which remain local.
 /*.csv
 /*.json
+data/current/

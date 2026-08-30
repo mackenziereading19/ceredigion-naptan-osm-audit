@@ -93,11 +93,19 @@ data/raw/naptan_523_raw.csv
 data/raw/osm_ceredigion_public_transport_raw.json
 ```
 
-Raw source snapshots are intentionally excluded from Git because their
-redistribution and licensing position must be checked before publication.
-Consequently, the repository currently supports computational reproduction
-given equivalent source snapshots; a fresh clone does not yet contain
-everything required to reacquire and reconstruct those snapshots independently.
+The frozen historical source snapshots used for the completed audit remain
+excluded from Git and are documented in `DATA_LICENSE.md`.
+
+For independent current-data reruns, `src/00_acquire_current_inputs.py`
+provides a machine-executable acquisition route for current NaPTAN area-523
+records and relevant OpenStreetMap public-transport objects in Ceredigion.
+Generated current inputs and their run-specific provenance manifest are written
+beneath `data/current/` and excluded from Git.
+
+This current-data workflow does not claim byte-for-byte reconstruction of the
+historical snapshots and does not replace the evidence underlying the completed
+manual validation. See `docs/CURRENT_DATA_RERUN.md` for the distinction and
+tested rerun procedure.
 
 With the required snapshots present, run from the repository root:
 
@@ -137,10 +145,11 @@ snapshots used for the completed audit are identified by hashes and
 timestamps in [`DATA_LICENSE.md`](DATA_LICENSE.md), which also documents the
 project's data-licensing and attribution boundaries.
 
-The repository does not currently provide a complete automated acquisition
-procedure capable of independently recreating the exact historical raw
-snapshots from a fresh clone. Reproducibility therefore refers to the
-documented computational analysis given equivalent source snapshots, rather
-than guaranteed byte-for-byte reacquisition of the historical inputs.
+The repository does not claim automated byte-for-byte reacquisition of the
+exact historical raw snapshots. It does, however, provide a separate
+machine-executable current-data acquisition route so the computational
+methodology can be rerun against newly retrieved NaPTAN and OpenStreetMap
+inputs. Historical audit reproduction and current-data reruns are therefore
+documented as distinct reproducibility targets.
 
 Citation metadata is provided in [`CITATION.cff`](CITATION.cff).
