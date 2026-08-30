@@ -22,9 +22,11 @@ The workflow separates:
 2. manual/evidential validation;
 3. appropriate action.
 
-## Current feasibility finding
+## Audit status
 
-The feasibility stage found a substantial structured discrepancy:
+The project progressed beyond its initial feasibility stage into manual and evidential validation of selected candidate relationships. The completed validation register is tracked at `validation/manual_validation.csv`.
+
+The initial feasibility stage found a substantial structured discrepancy:
 
 - 809 active NaPTAN bus records;
 - 260 exact OSM `naptan:AtcoCode` matches;
@@ -37,7 +39,7 @@ Boundary mismatch, NaPTAN record multiplicity, and omission of
 
 These figures are **not counts of confirmed missing OSM stops**.
 
-See `docs/FEASIBILITY_FINDINGS.md` for the detailed evidence.
+See `docs/FEASIBILITY_FINDINGS.md` for the detailed feasibility evidence and `docs/MATCHING_AND_VALIDATION_METHOD.md` for the subsequent matching and validation methodology.
 
 ## Repository structure
 
